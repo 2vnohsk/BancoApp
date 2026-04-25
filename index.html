@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BancoApp</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== PANTALLA: LOGIN ===== -->
+  <div id="screen-login" class="screen active">
+    <div class="card">
+      <div class="logo">🏦 BancoApp</div>
+      <h2>Iniciar sesión</h2>
+      <input type="text" id="login-user" placeholder="Usuario" />
+      <input type="password" id="login-pass" placeholder="Contraseña" />
+      <button onclick="login()">Entrar</button>
+      <p class="link" onclick="showScreen('screen-register')">
+        ¿No tienes cuenta? <span>Regístrate</span>
+      </p>
+      <p id="login-error" class="error"></p>
+    </div>
+  </div>
+
+  <!-- ===== PANTALLA: REGISTRO ===== -->
+  <div id="screen-register" class="screen">
+    <div class="card">
+      <div class="logo">🏦 BancoApp</div>
+      <h2>Crear cuenta</h2>
+      <input type="text" id="reg-name" placeholder="Nombre completo" />
+      <input type="text" id="reg-user" placeholder="Usuario (sin espacios)" />
+      <input type="password" id="reg-pass" placeholder="Contraseña" />
+      <input type="number" id="reg-balance" placeholder="Saldo inicial ($)" />
+      <button onclick="register()">Crear cuenta</button>
+      <p class="link" onclick="showScreen('screen-login')">
+        ¿Ya tienes cuenta? <span>Inicia sesión</span>
+      </p>
+      <p id="reg-error" class="error"></p>
+    </div>
+  </div>
+
+  <!-- ===== PANTALLA: DASHBOARD ===== -->
+  <div id="screen-dashboard" class="screen">
+    <nav class="navbar">
+      <div class="logo">🏦 BancoApp</div>
+      <div class="nav-user">
+        <span id="nav-username"></span>
+        <button class="btn-logout" onclick="logout()">Cerrar sesión</button>
+      </div>
+    </nav>
+
+    <div class="dashboard">
+
+      <!-- Tarjeta de saldo -->
+      <div class="balance-card">
+        <p>Saldo disponible</p>
+        <h1 id="balance-amount">$0</h1>
+        <p id="balance-user"></p>
+      </div>
+
+      <!-- Botones de acción -->
+      <div class="actions">
+        <button onclick="showSection('sec-deposit')">⬆️ Depositar</button>
+        <button onclick="showSection('sec-withdraw')">⬇️ Retirar</button>
+        <button onclick="showSection('sec-transfer')">↔️ Transferir</button>
+        <button onclick="showSection('sec-history')">📋 Historial</button>
+      </div>
+
+      <!-- Sección: Depositar -->
+      <div id="sec-deposit" class="section hidden">
+        <h3>Depositar dinero</h3>
+        <input type="number" id="dep-amount" placeholder="Monto a depositar" />
+        <button onclick="deposit()">Depositar</button>
+        <p id="dep-msg" class="msg"></p>
+      </div>
+
+      <!-- Sección: Retirar -->
+      <div id="sec-withdraw" class="section hidden">
+        <h3>Retirar dinero</h3>
+        <input type="number" id="with-amount" placeholder="Monto a retirar" />
+        <button onclick="withdraw()">Retirar</button>
+        <p id="with-msg" class="msg"></p>
+      </div>
+
+      <!-- Sección: Transferir -->
+      <div id="sec-transfer" class="section hidden">
+        <h3>Transferir a otro usuario</h3>
+        <input type="text" id="trans-user" placeholder="Usuario destino" />
+        <input type="number" id="trans-amount" placeholder="Monto" />
+        <button onclick="transfer()">Transferir</button>
+        <p id="trans-msg" class="msg"></p>
+      </div>
+
+      <!-- Sección: Historial -->
+      <div id="sec-history" class="section hidden">
+        <h3>Historial de movimientos</h3>
+        <div id="history-list"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
